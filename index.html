@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rakthadhan - Blood Donation App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e53935;
+            --primary-dark: #c62828;
+            --secondary: #1565c0;
+            --light: #f5f5f5;
+            --dark: #333;
+            --success: #43a047;
+            --warning: #ff9800;
+            --danger: #e53935;
+            --gray: #757575;
+            --gray-light: #e0e0e0;
+            --text: #333333;
+            --card-bg: #ffffff;
+            --app-bg: #f9f9f9;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--app-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            max-width: 100vw;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* App Header - Bottom Navigation */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            display: none;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .profile-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Main App Content */
+        .app-content {
+            padding: 70px 0 70px;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .welcome-section {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .action-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .action-card:active {
+            transform: scale(0.98);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(229, 57, 53, 0.1), rgba(21, 101, 192, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .action-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .action-card p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .urgent-requests {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .section-title a {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .request-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(229, 57, 53, 0.05);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .request-blood {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 15px;
+        }
+
+        .request-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        .request-info p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Common Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .search-title {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-title i {
+            color: var(--primary);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(229, 57, 53, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:active {
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Donor/Hospital Cards */
+        .donor-card, .hospital-card, .availability-card, .request-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .blood-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .detail-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: var(--radius);
+            padding: 5px;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 500;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 2px 8px rgba(229, 57, 53, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: rgba(67, 160, 71, 0.1);
+            color: var(--success);
+        }
+
+        .status-low {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .status-critical {
+            background: rgba(229, 57, 53, 0.1);
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        .urgency-critical {
+            background: rgba(229, 57, 53, 0.2);
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3000;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        /* Profile Dashboard */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: white;
+            border-radius: var(--radius);
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-top: 30px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-15 { margin-bottom: 15px; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+        .mt-30 { margin-top: 30px; }
+        .d-flex { display: flex; }
+        .align-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-10 { gap: 10px; }
+        .gap-15 { gap: 15px; }
+
+        /* Responsive Adjustments */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+            
+            .logo-text {
+                display: block;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .welcome-text h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="app logo.jpg" alt="Rakthadhan" class="logo-img">
+                <span class="logo-text">Rakthadhan</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="notification-btn" id="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="profile-btn" id="profile-btn">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Content -->
+    <main class="app-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="container">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Give Life. Find Help Fast.</h1>
+                        <p>Connecting donors & recipients in minutes</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="action-card" data-page="find-donors">
+                        <div class="action-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Find Donors</h3>
+                        <p>Search for blood donors near you</p>
+                    </div>
+                    
+                    <div class="action-card" data-page="request-blood">
+                        <div class="action-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Request Blood</h3>
+                        <p>Submit blood request for patients</p>
+                    </div>
+                    
+                    <div class="action-card" data-page="donate-blood">
+                        <div class="action-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Donate Blood</h3>
+                        <p>Find donation centers nearby</p>
+                    </div>
+                    
+                    <div class="action-card" data-page="blood-availability">
+                        <div class="action-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Blood Availability</h3>
+                        <p>Check blood stock in hospitals</p>
+                    </div>
+                </div>
+
+                <div class="urgent-requests">
+                    <div class="section-title">
+                        <h2>Urgent Blood Requests</h2>
+                        <a href="#" data-page="blood-availability" data-tab="requests">View All</a>
+                    </div>
+                    
+                    <div class="request-item">
+                        <div class="request-blood">O-</div>
+                        <div class="request-info">
+                            <h4>Emergency at Apollo Hospital</h4>
+                            <p>2 units needed • 30 mins ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="request-item">
+                        <div class="request-blood">B+</div>
+                        <div class="request-info">
+                            <h4>Yashoda Hospital, Malakpet</h4>
+                            <p>3 units needed • 1 hour ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title mb-20">
+                        <h2>Did You Know?</h2>
+                    </div>
+                    <p>One blood donation can save up to 3 lives. Your contribution makes a huge difference!</p>
+                    <button class="btn btn-primary mt-20" id="become-donor-btn">
+                        <i class="fas fa-user-plus"></i> Become a Donor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Find Donors Page -->
+        <section id="find-donors-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-search"></i> Find Blood Donors
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Blood Group</label>
+                        <select class="form-control" id="donor-blood-group">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-control" id="donor-city" placeholder="Enter your city">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="donor-search-btn">
+                        <i class="fas fa-search"></i> Search Donors
+                    </button>
+                </div>
+
+                <div id="donor-list">
+                    <!-- Donors will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Blood Page -->
+        <section id="request-blood-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-plus-circle"></i> Request Blood
+                    </h2>
+                    
+                    <form id="request-blood-form">
+                        <div class="form-group">
+                            <label class="form-label">Patient Name</label>
+                            <input type="text" class="form-control" id="patient-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Blood Type Needed</label>
+                            <select class="form-control" id="blood-type-needed" required>
+                                <option value="">Select Blood Type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Units Needed</label>
+                            <input type="number" class="form-control" id="units-needed" min="1" max="10" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Hospital Name</label>
+                            <input type="text" class="form-control" id="hospital-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Urgency Level</label>
+                            <select class="form-control" id="urgency" required>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Contact Phone</label>
+                            <input type="tel" class="form-control" id="contact-phone" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            Submit Request
+                        </button>
+                        <button type="button" class="btn btn-outline mt-15" id="cancel-request">
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donate Blood Page -->
+        <section id="donate-blood-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-hand-holding-heart"></i> Donate Blood
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-control" id="donation-city" placeholder="Enter your city" value="Hyderabad">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="find-centers-btn">
+                        <i class="fas fa-search"></i> Find Donation Centers
+                    </button>
+                </div>
+
+                <div id="hospital-list">
+                    <!-- Hospitals will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Blood Availability Page -->
+        <section id="blood-availability-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-tint"></i> Blood Availability
+                    </h2>
+                    
+                    <div class="tabs">
+                        <div class="tab active" data-tab="hospitals">Hospitals</div>
+                        <div class="tab" data-tab="requests">Requests</div>
+                        <div class="tab" data-tab="donors">Donors</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="hospitals-tab">
+                        <div class="form-group">
+                            <label class="form-label">Blood Group</label>
+                            <select class="form-control" id="availability-blood-group">
+                                <option value="">All Blood Groups</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="check-availability-btn">
+                            <i class="fas fa-search"></i> Check Availability
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content" id="requests-tab">
+                        <div id="active-requests-list">
+                            <!-- Requests will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="donors-tab">
+                        <div id="available-donors-list">
+                            <!-- Donors will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="availability-grid">
+                    <!-- Availability cards will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile/Dashboard Page -->
+        <section id="dashboard-page" class="page">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="profile-name">Guest User</h2>
+                    <p id="profile-blood-type">Not logged in</p>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-donations">0</div>
+                        <div class="stat-label">Donations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-lives">0</div>
+                        <div class="stat-label">Lives Saved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-badges">0</div>
+                        <div class="stat-label">Badges</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="mb-15">Quick Actions</h3>
+                    <button class="btn btn-outline mb-15" id="edit-profile-btn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-outline mb-15" id="donation-history-btn">
+                        <i class="fas fa-history"></i> Donation History
+                    </button>
+                    <button class="btn btn-outline mb-15" data-page="request-blood">
+                        <i class="fas fa-plus-circle"></i> Make Request
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3 class="mb-15">Resources</h3>
+                    <button class="btn btn-outline mb-15" data-page="resources">
+                        <i class="fas fa-book"></i> Donation Guide
+                    </button>
+                    <button class="btn btn-outline mb-15" data-page="about">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </button>
+                    <button class="btn btn-outline mb-15" data-page="support">
+                        <i class="fas fa-headset"></i> Support
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3 class="mb-15">Account</h3>
+                    <button class="btn btn-outline mb-15" id="settings-btn">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                    <button class="btn btn-primary" id="login-action-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login / Sign Up
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Page -->
+        <section id="resources-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-book"></i> Donation Resources
+                    </h2>
+                    
+                    <div class="card mb-15">
+                        <h3 class="mb-15">Who Can Donate?</h3>
+                        <ul style="padding-left: 20px; margin-bottom: 15px;">
+                            <li>Age between 18 and 65 years</li>
+                            <li>Weight at least 50 kg</li>
+                            <li>Good general health</li>
+                            <li>Not pregnant or breastfeeding</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card mb-15">
+                        <h3 class="mb-15">Preparation</h3>
+                        <ul style="padding-left: 20px; margin-bottom: 15px;">
+                            <li>Eat a healthy meal before donation</li>
+                            <li>Drink plenty of water</li>
+                            <li>Avoid fatty foods</li>
+                            <li>Get a good night's sleep</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="mb-15">After Donation</h3>
+                        <ul style="padding-left: 20px; margin-bottom: 15px;">
+                            <li>Rest for 10-15 minutes</li>
+                            <li>Drink extra fluids for 24-48 hours</li>
+                            <li>Avoid strenuous activity for 5 hours</li>
+                            <li>Keep bandage on for several hours</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-info-circle"></i> About Rakthadhan
+                    </h2>
+                    
+                    <div class="card mb-15">
+                        <h3 class="mb-15">Our Mission</h3>
+                        <p>To create a reliable digital platform that connects voluntary blood donors with people in need, ensuring timely help and promoting a culture of regular blood donation across India.</p>
+                    </div>
+                    
+                    <div class="card mb-15">
+                        <h3 class="mb-15">Our Vision</h3>
+                        <p>To build a compassionate, self-sustaining network where no life is lost due to the shortage of blood.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="mb-15">Contact Information</h3>
+                        <div class="detail-item mb-10">
+                            <i class="fas fa-envelope"></i>
+                            <span>help@rakthadhan.org</span>
+                        </div>
+                        <div class="detail-item mb-10">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 9876543210</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Hyderabad, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Page -->
+        <section id="support-page" class="page">
+            <div class="container">
+                <div class="search-card">
+                    <h2 class="search-title">
+                        <i class="fas fa-headset"></i> Support
+                    </h2>
+                    
+                    <div class="tabs">
+                        <div class="tab active" data-tab="faqs">FAQs</div>
+                        <div class="tab" data-tab="contact">Contact</div>
+                        <div class="tab" data-tab="privacy">Privacy</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="faqs-tab">
+                        <div class="card mb-15">
+                            <h4>What is Rakthadhan?</h4>
+                            <p class="mt-10">Rakthadhan is a digital platform that connects blood donors with people in need, helping save lives through timely donations.</p>
+                        </div>
+                        
+                        <div class="card mb-15">
+                            <h4>How can I become a donor?</h4>
+                            <p class="mt-10">Register on the app, fill in your details, and you'll be added to our donor list.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4>Is my information safe?</h4>
+                            <p class="mt-10">Yes, your details are securely stored and only shared with verified recipients or hospitals.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="contact-tab">
+                        <div class="card">
+                            <h3 class="mb-15">Emergency Support</h3>
+                            <div class="detail-item mb-10">
+                                <i class="fas fa-phone"></i>
+                                <span>+91 9876543219 (24/7)</span>
+                            </div>
+                            <div class="detail-item mb-10">
+                                <i class="fas fa-envelope"></i>
+                                <span>emergency@rakthadhan.org</span>
+                            </div>
+                            <p class="mt-20">Available 24/7 for emergency blood requirements</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="privacy-tab">
+                        <div class="card">
+                            <h3 class="mb-15">Privacy Policy</h3>
+                            <p>We respect and protect your privacy. Your information is used only to connect you with verified recipients or hospitals.</p>
+                            <p class="mt-15">We do not sell or share your personal data with third parties except for verified hospitals or as required by law.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" data-page="home">
+            <i class="fas fa-home nav-icon"></i>
+            <span class="nav-label">Home</span>
+        </div>
+        
+        <div class="nav-item" data-page="find-donors">
+            <i class="fas fa-search nav-icon"></i>
+            <span class="nav-label">Find</span>
+        </div>
+        
+        <div class="nav-item" data-page="donate-blood">
+            <i class="fas fa-heart nav-icon"></i>
+            <span class="nav-label">Donate</span>
+        </div>
+        
+        <div class="nav-item" data-page="blood-availability">
+            <i class="fas fa-tint nav-icon"></i>
+            <span class="nav-label">Blood</span>
+        </div>
+        
+        <div class="nav-item" data-page="dashboard">
+            <i class="fas fa-user nav-icon"></i>
+            <span class="nav-label">Profile</span>
+        </div>
+    </nav>
+
+    <!-- Modals -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="mb-20">Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="email" class="form-control" id="login-email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary mb-15">Login</button>
+                <button type="button" class="btn btn-outline" id="switch-to-signup">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="mb-20">Create Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="signup-name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" id="signup-email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="signup-password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <select class="form-control" id="signup-blood-type" required>
+                        <option value="">Blood Type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" id="signup-city" placeholder="City" required>
+                </div>
+                <button type="submit" class="btn btn-primary mb-15">Sign Up</button>
+                <button type="button" class="btn btn-outline" id="switch-to-login">Already have account?</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCRsHGmHbsxk4SmT4iiZkQFwUsdW2yA85s",
+            authDomain: "rakthadhan-afbd8.firebaseapp.com",
+            projectId: "rakthadhan-afbd8",
+            storageBucket: "rakthadhan-afbd8.firebasestorage.app",
+            messagingSenderId: "332797633065",
+            appId: "1:332797633065:web:9311f597d4919b8c97f238",
+            measurementId: "G-LDKQ58YPPV"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.firebaseAuth = auth;
+        window.firebaseAuthFunctions = {
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        };
+    </script>
+
+    <script>
+        // Application State
+        const appState = {
+            currentUser: null,
+            isLoggedIn: false,
+            currentPage: 'home'
+        };
+
+        // Sample Data
+        const sampleDonors = [
+            { id: 1, name: "Rajesh Kumar", bloodType: "A+", city: "Hyderabad", distance: "2.3 km", lastDonation: "4 months ago" },
+            { id: 2, name: "Priya Sharma", bloodType: "O+", city: "Hyderabad", distance: "3.1 km", lastDonation: "2 months ago" },
+            { id: 3, name: "Arun Reddy", bloodType: "B+", city: "Hyderabad", distance: "4.5 km", lastDonation: "6 months ago" }
+        ];
+
+        const sampleHospitals = [
+            { id: 1, name: "Apollo Hospitals", address: "Jubilee Hills", distance: "3.5 km", phone: "+91 40 2360 7777" },
+            { id: 2, name: "Yashoda Hospitals", address: "Malakpet", distance: "4.2 km", phone: "+91 40 2455 5555" },
+            { id: 3, name: "NIMS", address: "Panjagutta", distance: "2.1 km", phone: "+91 40 2345 6789" }
+        ];
+
+        const bloodAvailability = [
+            { hospital: "Apollo Hospitals", bloodType: "O+", units: 8, status: "available" },
+            { hospital: "Yashoda Hospitals", bloodType: "B+", units: 3, status: "low" },
+            { hospital: "NIMS", bloodType: "A+", units: 15, status: "available" }
+        ];
+
+        const activeRequests = [
+            { id: 1, patientName: "Rohit Verma", bloodType: "B+", units: 2, hospital: "Apollo Hospitals", urgency: "high" },
+            { id: 2, patientName: "Anita Reddy", bloodType: "O-", units: 3, hospital: "Yashoda Hospitals", urgency: "critical" }
+        ];
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navItems = document.querySelectorAll('.nav-item');
+        const actionCards = document.querySelectorAll('.action-card');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const loginModal = document.getElementById('login-modal');
+        const signupModal = document.getElementById('signup-modal');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const profileBtn = document.getElementById('profile-btn');
+        const notificationBtn = document.getElementById('notification-btn');
+        const becomeDonorBtn = document.getElementById('become-donor-btn');
+        const loginActionBtn = document.getElementById('login-action-btn');
+
+        // Initialize App
+        const initApp = () => {
+            setupEventListeners();
+            showPage('home');
+            initFirebaseAuth();
+        };
+
+        // Initialize Firebase Auth
+        const initFirebaseAuth = () => {
+            if (window.firebaseAuthFunctions && window.firebaseAuth) {
+                window.firebaseAuthFunctions.onAuthStateChanged(window.firebaseAuth, (user) => {
+                    if (user) {
+                        let userData = JSON.parse(localStorage.getItem('currentUser')) || {
+                            uid: user.uid,
+                            name: user.displayName || user.email.split('@')[0],
+                            email: user.email,
+                            bloodType: 'Not set',
+                            city: 'Not set'
+                        };
+                        
+                        appState.isLoggedIn = true;
+                        appState.currentUser = userData;
+                        updateLoginUI();
+                        
+                        if (appState.currentPage === 'home') {
+                            showPage('dashboard');
+                        }
+                    } else {
+                        appState.isLoggedIn = false;
+                        appState.currentUser = null;
+                        updateLoginUI();
+                    }
+                });
+            } else {
+                setTimeout(initFirebaseAuth, 1000);
+            }
+        };
+
+        // Setup Event Listeners
+        const setupEventListeners = () => {
+            // Bottom Navigation
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const page = item.getAttribute('data-page');
+                    showPage(page);
+                    setActiveNav(page);
+                });
+            });
+
+            // Quick Action Cards
+            actionCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const page = card.getAttribute('data-page');
+                    showPage(page);
+                    setActiveNav(page);
+                });
+            });
+
+            // Tabs
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+
+            // Profile Button
+            profileBtn.addEventListener('click', () => {
+                showPage('dashboard');
+                setActiveNav('dashboard');
+            });
+
+            // Become Donor Button
+            becomeDonorBtn.addEventListener('click', () => {
+                if (!appState.isLoggedIn) {
+                    signupModal.style.display = 'flex';
+                } else {
+                    showToast('You are already registered as a donor!');
+                }
+            });
+
+            // Login Action Button
+            loginActionBtn.addEventListener('click', () => {
+                if (!appState.isLoggedIn) {
+                    loginModal.style.display = 'flex';
+                } else {
+                    handleLogout();
+                }
+            });
+
+            // Notification Button
+            notificationBtn.addEventListener('click', () => {
+                showToast('You have 3 new notifications');
+            });
+
+            // Search Buttons
+            document.getElementById('donor-search-btn')?.addEventListener('click', handleDonorSearch);
+            document.getElementById('find-centers-btn')?.addEventListener('click', handleFindCenters);
+            document.getElementById('check-availability-btn')?.addEventListener('click', handleCheckAvailability);
+
+            // Form Submissions
+            document.getElementById('request-blood-form')?.addEventListener('submit', handleBloodRequest);
+            document.getElementById('login-form')?.addEventListener('submit', handleLogin);
+            document.getElementById('signup-form')?.addEventListener('submit', handleSignup);
+
+            // Cancel Request
+            document.getElementById('cancel-request')?.addEventListener('click', () => {
+                showPage('home');
+                setActiveNav('home');
+            });
+
+            // Modal Close Buttons
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    loginModal.style.display = 'none';
+                    signupModal.style.display = 'none';
+                });
+            });
+
+            // Switch between login/signup
+            document.getElementById('switch-to-signup')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'flex';
+            });
+
+            document.getElementById('switch-to-login')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                signupModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+            });
+
+            // Close modal on outside click
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) loginModal.style.display = 'none';
+                if (e.target === signupModal) signupModal.style.display = 'none';
+            });
+        };
+
+        // Show Page
+        const showPage = (pageId) => {
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            appState.currentPage = pageId;
+            
+            // Load page-specific content
+            switch(pageId) {
+                case 'find-donors':
+                    populateDonorList();
+                    break;
+                case 'donate-blood':
+                    populateHospitals();
+                    break;
+                case 'blood-availability':
+                    populateBloodAvailability();
+                    populateActiveRequests();
+                    populateAvailableDonors();
+                    break;
+            }
+            
+            window.scrollTo(0, 0);
+        };
+
+        // Set Active Navigation
+        const setActiveNav = (pageId) => {
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === pageId) {
+                    item.classList.add('active');
+                }
+            });
+        };
+
+        // Switch Tab
+        const switchTab = (tabId) => {
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(`${tabId}-tab`).classList.add('active');
+        };
+
+        // Handle Donor Search
+        const handleDonorSearch = () => {
+            const bloodGroup = document.getElementById('donor-blood-group')?.value;
+            const city = document.getElementById('donor-city')?.value;
+            
+            if (!bloodGroup || !city) {
+                showToast('Please select blood group and enter city', true);
+                return;
+            }
+            
+            const filteredDonors = sampleDonors.filter(donor => 
+                donor.bloodType === bloodGroup
+            );
+            
+            populateDonorList(filteredDonors);
+            showToast(`Found ${filteredDonors.length} donors`);
+        };
+
+        // Handle Find Centers
+        const handleFindCenters = () => {
+            const city = document.getElementById('donation-city')?.value;
+            if (!city) {
+                showToast('Please enter a city', true);
+                return;
+            }
+            
+            populateHospitals();
+            showToast(`Found ${sampleHospitals.length} centers in ${city}`);
+        };
+
+        // Handle Check Availability
+        const handleCheckAvailability = () => {
+            const bloodGroup = document.getElementById('availability-blood-group')?.value;
+            let filtered = bloodAvailability;
+            
+            if (bloodGroup) {
+                filtered = bloodAvailability.filter(item => item.bloodType === bloodGroup);
+            }
+            
+            populateBloodAvailability(filtered);
+            showToast(`Showing ${filtered.length} results`);
+        };
+
+        // Populate Donor List
+        const populateDonorList = (donors = sampleDonors) => {
+            const donorList = document.getElementById('donor-list');
+            if (!donorList) return;
+            
+            donorList.innerHTML = '';
+            
+            if (donors.length === 0) {
+                donorList.innerHTML = '<div class="card text-center">No donors found</div>';
+                return;
+            }
+            
+            donors.forEach(donor => {
+                const card = document.createElement('div');
+                card.className = 'donor-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${donor.name}</h3>
+                        <div class="blood-badge">${donor.bloodType}</div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${donor.distance} • ${donor.city}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Last donated: ${donor.lastDonation}</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline btn-sm mt-15 contact-btn" data-id="${donor.id}">
+                        <i class="fas fa-phone"></i> Contact
+                    </button>
+                `;
+                donorList.appendChild(card);
+            });
+            
+            // Add contact button listeners
+            document.querySelectorAll('.contact-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (!appState.isLoggedIn) {
+                        showToast('Please login to contact donors', true);
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    const donorId = e.target.closest('.contact-btn').getAttribute('data-id');
+                    showToast('Connecting to donor...');
+                });
+            });
+        };
+
+        // Populate Hospitals
+        const populateHospitals = () => {
+            const hospitalList = document.getElementById('hospital-list');
+            if (!hospitalList) return;
+            
+            hospitalList.innerHTML = '';
+            
+            sampleHospitals.forEach(hospital => {
+                const card = document.createElement('div');
+                card.className = 'hospital-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${hospital.name}</h3>
+                        <span>${hospital.distance}</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${hospital.address}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <span>${hospital.phone}</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm mt-15 book-btn" data-id="${hospital.id}">
+                        <i class="fas fa-calendar"></i> Book Appointment
+                    </button>
+                `;
+                hospitalList.appendChild(card);
+            });
+            
+            // Add book button listeners
+            document.querySelectorAll('.book-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (!appState.isLoggedIn) {
+                        showToast('Please login to book appointment', true);
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    const hospitalId = e.target.closest('.book-btn').getAttribute('data-id');
+                    showToast('Booking appointment...');
+                });
+            });
+        };
+
+        // Populate Blood Availability
+        const populateBloodAvailability = (availability = bloodAvailability) => {
+            const availabilityGrid = document.getElementById('availability-grid');
+            if (!availabilityGrid) return;
+            
+            availabilityGrid.innerHTML = '';
+            
+            availability.forEach(item => {
+                const statusClass = `status-${item.status}`;
+                const card = document.createElement('div');
+                card.className = 'availability-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${item.hospital}</h3>
+                        <div class="status-badge ${statusClass}">
+                            ${item.status.charAt(0).toUpperCase() + item.status.slice(1)}
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <span>${item.bloodType} • ${item.units} units</span>
+                        </div>
+                    </div>
+                `;
+                availabilityGrid.appendChild(card);
+            });
+        };
+
+        // Populate Active Requests
+        const populateActiveRequests = () => {
+            const requestsList = document.getElementById('active-requests-list');
+            if (!requestsList) return;
+            
+            requestsList.innerHTML = '';
+            
+            activeRequests.forEach(request => {
+                const urgencyClass = `urgency-${request.urgency}`;
+                const card = document.createElement('div');
+                card.className = 'request-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${request.patientName}</h3>
+                        <div class="status-badge ${urgencyClass}">
+                            ${request.urgency.toUpperCase()}
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <span>${request.bloodType} • ${request.units} units</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-hospital"></i>
+                            <span>${request.hospital}</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm mt-15 help-btn" data-id="${request.id}">
+                        <i class="fas fa-hand-holding-heart"></i> I Can Help
+                    </button>
+                `;
+                requestsList.appendChild(card);
+            });
+            
+            // Add help button listeners
+            document.querySelectorAll('.help-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (!appState.isLoggedIn) {
+                        showToast('Please login to help', true);
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    const requestId = e.target.closest('.help-btn').getAttribute('data-id');
+                    showToast('Thank you for offering to help!');
+                });
+            });
+        };
+
+        // Populate Available Donors
+        const populateAvailableDonors = () => {
+            const donorsList = document.getElementById('available-donors-list');
+            if (!donorsList) return;
+            
+            donorsList.innerHTML = '';
+            
+            sampleDonors.forEach(donor => {
+                const card = document.createElement('div');
+                card.className = 'donor-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${donor.name}</h3>
+                        <div class="blood-badge">${donor.bloodType}</div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${donor.distance} • ${donor.city}</span>
+                        </div>
+                    </div>
+                `;
+                donorsList.appendChild(card);
+            });
+        };
+
+        // Handle Blood Request
+        const handleBloodRequest = (e) => {
+            e.preventDefault();
+            
+            if (!appState.isLoggedIn) {
+                showToast('Please login to submit request', true);
+                loginModal.style.display = 'flex';
+                return;
+            }
+            
+            const patientName = document.getElementById('patient-name')?.value;
+            const bloodType = document.getElementById('blood-type-needed')?.value;
+            const units = document.getElementById('units-needed')?.value;
+            
+            if (!patientName || !bloodType || !units) {
+                showToast('Please fill all fields', true);
+                return;
+            }
+            
+            e.target.reset();
+            showToast('Blood request submitted successfully!');
+            showPage('home');
+            setActiveNav('home');
+        };
+
+        // Handle Login
+        const handleLogin = async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email')?.value;
+            const password = document.getElementById('login-password')?.value;
+            
+            if (!email || !password) {
+                showToast('Please fill all fields', true);
+                return;
+            }
+            
+            try {
+                const userCredential = await window.firebaseAuthFunctions.signInWithEmailAndPassword(
+                    window.firebaseAuth,
+                    email,
+                    password
+                );
+                
+                const user = userCredential.user;
+                let userData = JSON.parse(localStorage.getItem('currentUser')) || {
+                    uid: user.uid,
+                    name: user.email.split('@')[0],
+                    email: user.email,
+                    bloodType: 'O+',
+                    city: 'Hyderabad'
+                };
+                
+                appState.isLoggedIn = true;
+                appState.currentUser = userData;
+                
+                updateLoginUI();
+                loginModal.style.display = 'none';
+                showToast('Login successful!');
+                showPage('dashboard');
+                setActiveNav('dashboard');
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast('Login failed. Please check credentials.', true);
+            }
+        };
+
+        // Handle Signup
+        const handleSignup = async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signup-name')?.value;
+            const email = document.getElementById('signup-email')?.value;
+            const password = document.getElementById('signup-password')?.value;
+            const bloodType = document.getElementById('signup-blood-type')?.value;
+            const city = document.getElementById('signup-city')?.value;
+            
+            if (!name || !email || !password || !bloodType || !city) {
+                showToast('Please fill all fields', true);
+                return;
+            }
+            
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', true);
+                return;
+            }
+            
+            try {
+                const userCredential = await window.firebaseAuthFunctions.createUserWithEmailAndPassword(
+                    window.firebaseAuth,
+                    email,
+                    password
+                );
+                
+                const user = userCredential.user;
+                const userData = {
+                    uid: user.uid,
+                    name: name,
+                    email: email,
+                    bloodType: bloodType,
+                    city: city,
+                    donations: 0,
+                    livesSaved: 0
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                appState.isLoggedIn = true;
+                appState.currentUser = userData;
+                
+                updateLoginUI();
+                signupModal.style.display = 'none';
+                showToast('Account created successfully!');
+                showPage('dashboard');
+                setActiveNav('dashboard');
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                showToast('Signup failed. Email may already exist.', true);
+            }
+        };
+
+        // Handle Logout
+        const handleLogout = async () => {
+            try {
+                await window.firebaseAuthFunctions.signOut(window.firebaseAuth);
+                localStorage.removeItem('currentUser');
+                appState.isLoggedIn = false;
+                appState.currentUser = null;
+                updateLoginUI();
+                showToast('Logged out successfully');
+                showPage('home');
+                setActiveNav('home');
+            } catch (error) {
+                console.error('Logout error:', error);
+                showToast('Logout failed', true);
+            }
+        };
+
+        // Update Login UI
+        const updateLoginUI = () => {
+            const profileName = document.getElementById('profile-name');
+            const profileBloodType = document.getElementById('profile-blood-type');
+            const loginActionBtn = document.getElementById('login-action-btn');
+            const statDonations = document.getElementById('stat-donations');
+            const statLives = document.getElementById('stat-lives');
+            
+            if (appState.isLoggedIn && appState.currentUser) {
+                profileName.textContent = appState.currentUser.name;
+                profileBloodType.textContent = appState.currentUser.bloodType;
+                loginActionBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                loginActionBtn.onclick = handleLogout;
+                
+                // Update stats
+                statDonations.textContent = appState.currentUser.donations || 0;
+                statLives.textContent = (appState.currentUser.donations || 0) * 3;
+            } else {
+                profileName.textContent = 'Guest User';
+                profileBloodType.textContent = 'Not logged in';
+                loginActionBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login / Sign Up';
+                loginActionBtn.onclick = () => loginModal.style.display = 'flex';
+                
+                // Reset stats
+                statDonations.textContent = '0';
+                statLives.textContent = '0';
+            }
+        };
+
+        // Show Toast
+        const showToast = (message, isError = false) => {
+            toastMessage.textContent = message;
+            toast.className = 'toast';
+            
+            if (isError) {
+                toast.classList.add('error');
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        };
+
+        // Initialize when DOM loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
